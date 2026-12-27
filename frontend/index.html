@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="墨记个人博客管理系统——用 Markdown 记录思考与成长。">
+    <title>墨记 · 个人博客管理系统</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-home">
+<header id="siteHeader"></header>
+
+<main>
+    <section class="hero container">
+        <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span>PERSONAL BLOG · 个人博客管理系统</div>
+            <h1>把思考写成文字，<br><em>让成长</em>有迹可循。</h1>
+            <p class="hero-lead">这里是属于你的写作空间。用 Markdown 记录学习、生活与灵感，在一次次落笔中，看见自己的变化。</p>
+            <div class="hero-actions">
+                <a href="editor.html" class="btn btn-accent btn-lg">写下第一篇博客 <span class="icon" data-icon="arrowRight"></span></a>
+                <a href="#blogList" class="btn btn-text btn-lg">浏览全部文章 <span class="icon" data-icon="arrowDown"></span></a>
+            </div>
+            <div class="hero-stats">
+                <div class="stat"><strong id="statBlogs">—</strong><span>篇原创文章</span></div>
+                <div class="stat"><strong id="statAuthors">—</strong><span>位写作者</span></div>
+                <div class="stat"><strong id="statComments">—</strong><span>条读者讨论</span></div>
+            </div>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+            <div class="hero-grid"></div>
+            <div class="hero-ring"></div>
+            <div class="hero-disc"><span>思<br>考</span></div>
+            <div class="hero-card hero-card-main">
+                <div class="quote-mark">“</div>
+                <p class="quote-text">写作不是为了被看见，<br>而是为了看清自己。</p>
+                <div class="quote-footer"><span>今日笺 · INKNOTE</span><span class="seal-sm">墨记</span></div>
+            </div>
+            <div class="hero-card hero-card-note">
+                <span class="note-dot"></span>
+                <p>慢慢写，<br>比较快。</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="marquee-strip" aria-hidden="true">
+        <div class="marquee-track">
+            <span>记录 <i></i> 思考 <i></i> 分享 <i></i> 成长 <i></i> 落笔即永恒 <i></i> 慢慢写比较快 <i></i></span>
+            <span>记录 <i></i> 思考 <i></i> 分享 <i></i> 成长 <i></i> 落笔即永恒 <i></i> 慢慢写比较快 <i></i></span>
+            <span>记录 <i></i> 思考 <i></i> 分享 <i></i> 成长 <i></i> 落笔即永恒 <i></i> 慢慢写比较快 <i></i></span>
+            <span>记录 <i></i> 思考 <i></i> 分享 <i></i> 成长 <i></i> 落笔即永恒 <i></i> 慢慢写比较快 <i></i></span>
+        </div>
+    </section>
+
+    <section id="blogList" class="blog-section container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">LATEST WRITING</span>
+                <h2>最新文章</h2>
+            </div>
+            <p class="section-sub">从最近的文字开始，读一读那些被认真记录下来的瞬间。</p>
+        </div>
+
+        <div class="list-toolbar">
+            <div class="search-box">
+                <span class="icon" data-icon="search"></span>
+                <input id="searchInput" type="search" maxlength="50" placeholder="搜索标题、摘要、标签或正文…" aria-label="搜索文章">
+                <button id="searchBtn" type="button">搜索</button>
+            </div>
+            <div class="toolbar-meta" id="resultMeta">正在加载文章…</div>
+        </div>
+
+        <div id="featuredBlog" class="featured-wrap"></div>
+        <div id="blogGrid" class="blog-grid"></div>
+        <div id="emptyState" class="empty-state" hidden></div>
+        <div id="pagination" class="pagination-wrap"></div>
+    </section>
+
+    <section class="cta-band">
+        <div class="container cta-inner">
+            <div>
+                <span class="eyebrow light">START WRITING</span>
+                <h2>你有一个想法，<br>值得被好好写下来。</h2>
+            </div>
+            <a href="editor.html" class="btn btn-paper btn-lg">打开 Markdown 编辑器 <span class="icon" data-icon="arrowRight"></span></a>
+        </div>
+    </section>
+</main>
+
+<footer id="siteFooter"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"><\/script>');</script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/home.js"></script>
+</body>
+</html>

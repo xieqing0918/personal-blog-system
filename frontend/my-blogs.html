@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="管理你发布的博客文章。">
+    <title>我的博客 · 墨记</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-mine">
+<header id="siteHeader"></header>
+
+<main class="container mine-page">
+    <section class="mine-hero">
+        <div class="mine-profile">
+            <span id="profileAvatar" class="avatar avatar-xl tone-clay">墨</span>
+            <div>
+                <span class="eyebrow">WRITER DASHBOARD</span>
+                <h1 id="profileName">我的博客</h1>
+                <p id="profileBio">管理你发布过的所有文章</p>
+            </div>
+        </div>
+        <div class="mine-stats">
+            <div><strong id="mineBlogs">—</strong><span>发布文章</span></div>
+            <div><strong id="mineViews">—</strong><span>累计阅读</span></div>
+            <div><strong id="mineComments">—</strong><span>收到评论</span></div>
+            <div><strong id="mineWords">—</strong><span>写作字数</span></div>
+        </div>
+    </section>
+
+    <section class="mine-content">
+        <div class="mine-toolbar">
+            <div>
+                <span class="eyebrow">MY ARTICLES</span>
+                <h2>我的文章</h2>
+                <p id="mineSub">管理你发布过的所有博客</p>
+            </div>
+            <a href="editor.html" class="btn btn-accent" id="writeNewBtn">+ 写新博客</a>
+        </div>
+
+        <div id="mineList" class="mine-list"></div>
+        <div id="mineEmpty" class="empty-state" hidden></div>
+        <div id="minePagination" class="pagination-wrap"></div>
+    </section>
+</main>
+
+<footer id="siteFooter"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"><\/script>');</script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/my-blogs.js"></script>
+</body>
+</html>

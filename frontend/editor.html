@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="使用 Editor.md 撰写 Markdown 博客。">
+    <title>写博客 · 墨记</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/css/editormd.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-editor">
+<header id="siteHeader"></header>
+
+<main class="container editor-page">
+    <div class="editor-top">
+        <div>
+            <span class="eyebrow" id="editorEyebrow">NEW STORY</span>
+            <h1 id="editorHeading">写一篇新博客</h1>
+        </div>
+        <a href="my-blogs.html" class="back-link" id="backToMine">← 返回我的博客</a>
+    </div>
+
+    <div class="editor-layout">
+        <form id="blogForm" class="editor-card" novalidate>
+            <div class="field title-field">
+                <label for="blogTitle">文章标题 <span>*</span></label>
+                <input id="blogTitle" type="text" maxlength="80" autocomplete="off" placeholder="给这篇文章起一个好标题…">
+                <div class="field-foot">
+                    <span>清晰、具体的标题更容易被读到</span>
+                    <span><b id="titleCount">0</b> / 80</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="blogSummary">文章摘要 <small>选填，留空时自动从正文提取</small></label>
+                <textarea id="blogSummary" rows="2" maxlength="200" placeholder="用一两句话概括文章内容…"></textarea>
+                <div class="field-foot">
+                    <span>会展示在文章列表和详情页顶部</span>
+                    <span><b id="summaryCount">0</b> / 200</span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="blogTags">文章标签 <small>最多 5 个，用逗号分隔</small></label>
+                <input id="blogTags" type="text" maxlength="100" autocomplete="off" placeholder="例如：Java, MySQL, 学习笔记">
+                <div class="tag-suggestions">
+                    <button type="button" data-tag="学习笔记">+ 学习笔记</button>
+                    <button type="button" data-tag="JavaWeb">+ JavaWeb</button>
+                    <button type="button" data-tag="MySQL">+ MySQL</button>
+                    <button type="button" data-tag="前端">+ 前端</button>
+                    <button type="button" data-tag="生活随笔">+ 生活随笔</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="editor-label-row">
+                    <label>正文内容 <span>*</span></label>
+                    <span class="markdown-note">支持 Markdown 语法 · 可点击工具栏按钮全屏写作</span>
+                </div>
+                <div id="markdownEditor" class="markdown-editor-wrap">
+                    <textarea id="blogContent" style="display:none;"></textarea>
+                </div>
+                <div class="field-foot">
+                    <span>正文至少 10 个字符，保存的是 Markdown 原文</span>
+                    <span>约 <b id="contentCount">0</b> 字</span>
+                </div>
+            </div>
+        </form>
+
+        <aside class="editor-side">
+            <div class="side-card publish-card">
+                <div class="side-card-head">
+                    <span class="status-dot"></span>
+                    <h3>发布设置</h3>
+                </div>
+                <dl class="publish-summary">
+                    <div><dt>文章字数</dt><dd id="sideWords">0</dd></div>
+                    <div><dt>预计阅读</dt><dd id="sideReading">1 分钟</dd></div>
+                    <div><dt>发布身份</dt><dd id="sideAuthor">—</dd></div>
+                </dl>
+                <div class="publish-tip">
+                    <strong>写作小提示</strong>
+                    <p>用二级、三级标题组织段落，适当加入代码块、列表和引用，文章会更好读。</p>
+                </div>
+                <button type="button" id="publishBtn" class="btn btn-accent btn-block btn-lg">发布博客</button>
+                <button type="button" id="cancelEditBtn" class="btn btn-ghost btn-block" hidden>取消编辑</button>
+            </div>
+
+            <div class="side-card guide-card">
+                <h3>Markdown 速查</h3>
+                <ul>
+                    <li><code># 一级标题</code></li>
+                    <li><code>## 二级标题</code></li>
+                    <li><code>**加粗文字**</code></li>
+                    <li><code>- 无序列表</code></li>
+                    <li><code>&gt; 引用内容</code></li>
+                    <li><code>```java 代码块</code></li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+</main>
+
+<footer id="siteFooter"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"><\/script>');</script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/codemirror/codemirror.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/codemirror/mode/markdown/markdown.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/prettify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/raphael.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/underscore.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/sequence-diagram.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/flowchart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/jquery.flowchart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/editormd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/editor.js"></script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="阅读墨记博客文章。">
+    <title>文章详情 · 墨记</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/css/editormd.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-detail">
+<header id="siteHeader"></header>
+
+<main class="container detail-layout">
+    <div class="detail-topbar">
+        <a href="index.html" class="back-link"><span class="icon" data-icon="back"></span>返回文章列表</a>
+        <div id="ownerActions" class="owner-actions"></div>
+    </div>
+
+    <article class="article-shell" id="articleShell">
+        <header class="article-head">
+            <div id="articleTags" class="tag-row"></div>
+            <h1 id="articleTitle">正在加载文章…</h1>
+            <p id="articleSummary" class="article-summary"></p>
+            <div class="article-meta">
+                <div class="author-block">
+                    <span id="articleAvatar" class="avatar avatar-lg"></span>
+                    <div>
+                        <strong id="articleAuthor">—</strong>
+                        <span id="articleDate"></span>
+                    </div>
+                </div>
+                <div class="article-metrics">
+                    <span id="articleWords">约 0 字</span>
+                    <span id="articleReading">约 1 分钟</span>
+                    <span id="articleViews">0 次阅读</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="article-divider"><span>正文</span></div>
+        <div id="articleContent" class="article-content markdown-body"></div>
+
+        <div id="articleError" class="detail-error" hidden></div>
+
+        <footer class="article-end" id="articleEnd">
+            <div class="end-mark">— 完 —</div>
+            <div id="articleFooterActions" class="end-actions"></div>
+        </footer>
+    </article>
+
+    <section class="comments-section" id="commentsSection">
+        <div class="comments-head">
+            <h2>读者留言 <span id="commentCount">0</span></h2>
+            <p>说说你的想法，和作者聊一聊。</p>
+        </div>
+        <div id="commentComposer" class="comment-composer"></div>
+        <div id="commentList" class="comment-list"></div>
+        <div id="commentEmpty" class="comment-empty" hidden>还没有留言，来坐第一排吧。</div>
+    </section>
+</main>
+
+<footer id="siteFooter"></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"><\/script>');</script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/codemirror/codemirror.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/codemirror/mode/markdown/markdown.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/marked.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/prettify.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/raphael.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/underscore.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/sequence-diagram.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/flowchart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/lib/jquery.flowchart.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/editor.md@1.5.0/editormd.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/detail.js"></script>
+</body>
+</html>

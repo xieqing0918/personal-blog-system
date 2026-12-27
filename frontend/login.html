@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="登录或注册墨记个人博客管理系统。">
+    <title>登录 / 注册 · 墨记</title>
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-auth">
+<div class="auth-shell">
+    <section class="auth-visual">
+        <a href="index.html" class="auth-brand"><span class="brand-seal">墨</span>墨记</a>
+
+        <div class="auth-body">
+            <span class="eyebrow light">WELCOME TO INKNOTE</span>
+            <h1>每一次落笔，<br>都是与自己的对话。</h1>
+            <p>登录后，你可以发布 Markdown 博客、管理自己的文章，也可以给喜欢的作者留言，让每一个想法都有回声。</p>
+            <blockquote class="auth-quote">“ 写作，是把零散的想法，<br>整理成可以带走的东西。 ”</blockquote>
+            <div class="auth-feature-list">
+                <span>Markdown 写作</span>
+                <span>个人文章管理</span>
+                <span>读者留言互动</span>
+            </div>
+        </div>
+
+        <div class="auth-visual-foot">
+            <span>INKNOTE · PERSONAL BLOG</span>
+            <span>记录 · 思考 · 分享 · 成长</span>
+        </div>
+    </section>
+
+    <section class="auth-form-panel">
+        <div class="auth-form-wrap">
+            <a href="index.html" class="auth-back" id="authBack">← 返回首页</a>
+
+            <div class="auth-tabs" role="tablist">
+                <button type="button" data-tab="login" class="active" role="tab">登录</button>
+                <button type="button" data-tab="register" role="tab">注册</button>
+            </div>
+
+            <div id="loginPane" class="auth-pane">
+                <h2>欢迎回来</h2>
+                <p class="auth-sub">登录你的墨记账号，继续记录与分享。</p>
+                <form id="loginForm" novalidate>
+                    <div class="form-error" id="loginError"></div>
+                    <label class="auth-field">
+                        <span>用户名</span>
+                        <div class="input-wrap">
+                            <span class="icon" data-icon="user"></span>
+                            <input id="loginUsername" name="username" type="text" maxlength="20" autocomplete="username" placeholder="请输入用户名">
+                        </div>
+                    </label>
+                    <label class="auth-field">
+                        <span>密码</span>
+                        <div class="input-wrap">
+                            <span class="icon" data-icon="lock"></span>
+                            <input id="loginPassword" name="password" type="password" maxlength="32" autocomplete="current-password" placeholder="请输入密码">
+                        </div>
+                    </label>
+                    <button type="submit" class="btn btn-accent btn-block btn-lg" id="loginSubmit">登录</button>
+                </form>
+                <p class="auth-switch">还没有账号？<button type="button" data-switch="register">立即注册</button></p>
+                <div class="demo-hint">
+                    <span>演示账号</span><code>demo</code><span>/</span><code>123456</code>
+                    <button type="button" id="fillDemo">一键填入</button>
+                </div>
+            </div>
+
+            <div id="registerPane" class="auth-pane" hidden>
+                <h2>创建账号</h2>
+                <p class="auth-sub">只需一分钟，开启属于你的写作空间。</p>
+                <form id="registerForm" novalidate>
+                    <div class="form-error" id="registerError"></div>
+                    <label class="auth-field">
+                        <span>用户名 <small>3~20 位字母、数字或下划线</small></span>
+                        <div class="input-wrap">
+                            <span class="icon" data-icon="user"></span>
+                            <input id="regUsername" name="username" type="text" maxlength="20" autocomplete="username" placeholder="设置一个登录用户名">
+                        </div>
+                    </label>
+                    <label class="auth-field">
+                        <span>昵称 <small>将展示在文章和评论中</small></span>
+                        <div class="input-wrap">
+                            <span class="icon" data-icon="pen"></span>
+                            <input id="regNickname" name="nickname" type="text" maxlength="20" autocomplete="nickname" placeholder="你希望被怎样称呼">
+                        </div>
+                    </label>
+                    <label class="auth-field">
+                        <span>密码 <small>6~32 位</small></span>
+                        <div class="input-wrap">
+                            <span class="icon" data-icon="lock"></span>
+                            <input id="regPassword" name="password" type="password" maxlength="32" autocomplete="new-password" placeholder="设置登录密码">
+                        </div>
+                    </label>
+                    <label class="auth-field">
+                        <span>确认密码</span>
+                        <div class="input-wrap">
+                            <span class="icon" data-icon="lock"></span>
+                            <input id="regConfirm" name="confirm" type="password" maxlength="32" autocomplete="new-password" placeholder="再次输入密码">
+                        </div>
+                    </label>
+                    <button type="submit" class="btn btn-accent btn-block btn-lg" id="registerSubmit">注册并登录</button>
+                </form>
+                <p class="auth-switch">已有账号？<button type="button" data-switch="login">直接登录</button></p>
+            </div>
+        </div>
+    </section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script>window.jQuery || document.write('<script src="https://cdn.bootcdn.net/ajax/libs/jquery/3.7.1/jquery.min.js"><\/script>');</script>
+<script src="js/config.js"></script>
+<script src="js/common.js"></script>
+<script src="js/auth.js"></script>
+</body>
+</html>
