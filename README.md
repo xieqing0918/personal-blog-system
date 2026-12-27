@@ -79,3 +79,108 @@ FLUSH PRIVILEGES;
 
 要求：JDK 11+、Maven 3.6+。
 
+```bash
+mvn clean package
+```
+
+构建成功后生成 `target/blog-api.war`。运行测试：
+
+```bash
+mvn test
+```
+
+### 3. 部署到 Tomcat 9
+
+将 `target/blog-api.war` 复制到 `Tomcat/webapps/`，启动 Tomcat。默认访问前缀：
+
+```text
+http://localhost:8080/blog-api/api
+```
+
+例如查看站点统计：
+
+```bash
+curl http://localhost:8080/blog-api/api/blogs/stats/overview
+```
+
+### 4. 启动前端
+
+前端是纯静态页面，使用任意静态服务器在 **5500** 端口启动（与后端 CORS 白名单对应）：
+
+```bash
+cd frontend
+python3 -m http.server 5500
+```
+
+浏览器打开 <http://localhost:5500/index.html>。
+
+前端接口地址在 `frontend/js/config.js` 中，默认是：
+
+```js
+http://localhost:8080/blog-api/api
+```
+
+如果本机 Tomcat 改用了其他端口，可在浏览器控制台执行下面代码后刷新页面，或直接修改 `config.js`：
+
+```js
+localStorage.setItem('inknote_api_base', 'http://localhost:8080/blog-api/api');
+```
+
+如需增加其他前端来源，在 `src/main/resources/app.properties` 的 `cors.allowed.origins` 中追加，默认已放行 `localhost` 与 `127.0.0.1` 的任意端口。
+
+## 演示账号
+
+`sql/data.sql` 内置三个演示账号，密码均为 `123456`：
+
+| 用户名 | 昵称 |
+| --- | --- |
+| `demo` | 谢昌清 |
+| `linshen` | 林深 |
+| `xiaoman` | 小满 |
+
+## 接口说明
+
+基础路径：`http://localhost:8080/blog-api/api`。统一响应格式：
+
+```json
+{ "code": 0, "message": "success", "data": {} }
+```
+
+异常响应返回对应 HTTP 状态码，响应体仍为 `code`、`message`、`data` 三个字段。需要登录的接口通过 Cookie 中的 `JSESSIONID` 识别会话。
+
+### 认证
+
+| 方法 | 路径 | 说明 | 登录 |
+| --- | --- | --- | --- |
+| POST | `/auth/register` | 注册并登录 `{username, nickname, password}` | 否 |
+| POST | `/auth/login` | 登录 `{username, password}` | 否 |
+| POST | `/auth/logout` | 退出登录 | 是 |
+| GET | `/auth/me` | 获取当前登录用户 | 否（未登录返回 `null`） |
+
+### 博客
+
+| 方法 | 路径 | 说明 | 登录 |
+| --- | --- | --- | --- |
+| GET | `/blogs?page=1&size=8&keyword=&authorId=` | 博客列表、搜索与分页 | 否 |
+| GET | `/blogs/{id}` | 博客详情（阅读量 +1） | 否 |
+| POST | `/blogs` | 发布博客 `{title, content, summary, tags}` | 是 |
+| PUT | `/blogs/{id}` | 修改自己发布的博客 | 是 |
+| DELETE | `/blogs/{id}` | 删除自己发布的博客 | 是 |
+| GET | `/blogs/mine?page=1&size=6` | 我发布的博客 | 是 |
+| GET | `/blogs/stats/overview` | 站点统计（文章、作者、评论数） | 否 |
+| GET | `/blogs/stats/mine` | 个人写作统计 | 是 |
+| GET | `/blogs/{id}/comments` | 文章评论列表 | 否 |
+| POST | `/blogs/{id}/comments` | 发表评论 `{content}` | 是 |
+| DELETE | `/comments/{id}` | 删除自己的评论或自己博客下的评论 | 是 |
+
+## 数据库设计
+
+- `users`：用户表，密码保存为 `pbkdf2_sha256$迭代次数$盐$哈希`，不保存明文
+- `blogs`：博客表，`user_id` 外键关联用户，正文保存 Markdown 原文，`tags` 用英文逗号分隔
+- `comments`：评论表，`blog_id`、`user_id` 外键关联博客与用户，删除博客或用户时级联删除评论
+
+## 说明
+
+- 前端依赖 jQuery 与 Editor.md 通过 jsDelivr CDN 引入，首次打开需要联网。
+- 前端使用 `$.ajax` 并开启 `xhrFields.withCredentials`，后端 `CorsFilter` 返回具体 `Origin` 与 `Access-Control-Allow-Credentials: true`，从而跨域携带 `JSESSIONID`。
+- 实训报告与项目运行截图另行提交。
